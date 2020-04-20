@@ -1,4 +1,6 @@
-This script is an example on how to have a reasonably flexible analysis of X-ray data with the phases to be included given as parameters (the EXP files with the phases) after the RAW data file as the first parameter. The "usage" help lines assume this script is saved as "gsas_analyze_xray". While specific to X-rays, it provides hopefully a useful example on how to write scripts to automate GSAS analysis for other instruments. Enjoy!
+This script is an example on how to have a reasonably flexible analysis of X-ray data with the phases to be included given as parameters (the EXP files with the phases) after the RAW data file as the first parameter. The "usage" help lines assume this script is saved as "gsas_analyze_xray". While specific to X-rays, it provides hopefully a useful example on how to write scripts, including conditional refinements depending on weight fractions of phases, to automate GSAS analysis for other instruments. For example, to adapt this to a multi-bank instrument, one should just have to change the ```n_bank``` value and add more ```gsas_add_histogram``` lines with the proper parameters for bank to read and probably a different instrument parameter file than good ol' inst_xry.prm. Setting ```debug``` to 1 will pause after most steps so the user can see if everything works - or not...
+
+Enjoy!
 
 ```bash
 #!/bin/bash
