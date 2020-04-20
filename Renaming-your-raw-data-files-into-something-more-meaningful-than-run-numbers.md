@@ -72,3 +72,22 @@ cp 64148.gda UP_250C_001.gda
 ...
 ```
 Paste that column into a new file, either in your spreadsheet program or paste it into a text editor. Save it as something like "rename.sh" and run it. Then move the files with the run numbers into a different folder, you won't need them anymore.
+
+Once this is done and you created a master script that analyses all of the runs, you can use code such as
+```bash
+  filename=$1
+  temperature=${filename:0:4}
+  prepost=${filename:5:3}
+  
+  if [ "$prepost"=="pos" ]; then
+    let run=`echo "${filename:10:3}" | bc`
+  else
+    let run=`echo "${filename:9:3}" | bc`
+  fi
+  
+  echo "Working with <$n_phase> phases at temperature <$temperature>C, prepost: <$prepost>, run: <$run>..."
+  if [ $debug -ne 0 ]; then
+    read -p "After copying..."
+  fi
+```
+to separate out the filename (given as the first parameter of the analysis script). In this case the filenames look like "0600_pre_001.gda" etc. so slightly different than the previous example. The ```$debug``` variable let's you check if your logic works.
