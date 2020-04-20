@@ -16,7 +16,7 @@ To create a bash script that renames all your runs, issue
 grep "Run#" *.gda > titles.csv
 ```
 
-on the command line. That will list all run titles, identified by the string "Run#" in a file called titles.csv. Open that file in Excel or LibreOffice Calc, it should read because we added the extension .csv:
+on the command line. That will list all run titles, identified by the string "Run#", in a file called titles.csv. Open that file in Excel or LibreOffice Calc, it should read because we added the extension .csv:
 
 ```bash
 soffice titles.csv
